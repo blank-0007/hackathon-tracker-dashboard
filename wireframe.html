@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackTrack - Wireframe & Layout Blueprint</title>
+  <style>
+    /* CSS Reset & Low-Fi Wireframe System Styling */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-canvas: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #cbd5e1;
+      --border-dashed: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --tag-bg: #f1f5f9;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Figma Wireframe Banner Header */
+    .wireframe-banner {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .wireframe-banner .badge {
+      background: #3b82f6;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Container */
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* Navigation Bar */
+    header.app-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: var(--bg-canvas);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--tag-bg);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Filter & Controls Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: var(--tag-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--text-primary);
+      color: #fff;
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sort-control select {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      background: #fff;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .hackathon-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hackathon-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-color: #94a3b8;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .event-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .event-organizer {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-upcoming {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .status-in-progress {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .status-submitted {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .card-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-top: 1px dashed var(--border-color);
+      border-bottom: 1px dashed var(--border-color);
+      padding: 10px 0;
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meta-item strong {
+      color: var(--text-primary);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    /* Modal / Form Wireframe Overlay Section */
+    .wireframe-section-header {
+      margin-top: 50px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wireframe-section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal-preview-wrapper {
+      background: #0f172a15;
+      border: 2px dashed var(--border-dashed);
+      border-radius: 16px;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 540px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .wireframe-input {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text-primary);
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Specs & Notes Callout */
+    .specs-callout {
+      margin-top: 40px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .specs-callout h3 {
+      color: #1e3a8a;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #1e40af;
+    }
+
+    .spec-item {
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Wireframe Bar -->
+  <div class="wireframe-banner">
+    <div><strong>FIGMA WIREFRAME ARCHITECTURE</strong> &mdash; Hackathon Tracker Web App</div>
+    <div class="badge">Low-Fidelity Reference</div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Screen 1: Header / Navbar -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">&#x26A1;</div>
+        <div class="logo-text">HackTrack</div>
+      </div>
+      <div class="search-box">
+        <input type="text" placeholder="Search hackathons by name, tags, tech stack..." />
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary">+ Add Hackathon</button>
+      </div>
+    </header>
+
+    <!-- Metrics Row -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Total Tracked</span>
+        <span class="metric-value">8</span>
+        <span class="metric-sub">Across 4 platforms</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Upcoming Deadlines</span>
+        <span class="metric-value" style="color: #d97706;">2</span>
+        <span class="metric-sub">Next deadline in 3 days</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">In Progress / Team Formed</span>
+        <span class="metric-value" style="color: #2563eb;">3</span>
+        <span class="metric-sub">Active sprint stage</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Submitted / Completed</span>
+        <span class="metric-value" style="color: #16a34a;">3</span>
+        <span class="metric-sub">All artifacts delivered</span>
+      </div>
+    </section>
+
+    <!-- Filters & Sort Toolbar -->
+    <section class="toolbar">
+      <div class="filter-tabs">
+        <button class="tab active">All (8)</button>
+        <button class="tab">Upcoming</button>
+        <button class="tab">In Progress</button>
+        <button class="tab">Submitted</button>
+        <button class="tab">Bookmarked</button>
+      </div>
+      <div class="sort-control">
+        <span>Sort by:</span>
+        <select>
+          <option>Deadline (Earliest first)</option>
+          <option>Alphabetical (A - Z)</option>
+          <option>Prize Pool</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Hackathon Cards Grid -->
+    <main class="cards-grid">
+
+      <!-- Card 1: SIH -->
+      <article class="hackathon-card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h3 class="event-title">Smart India Hackathon 2026</h3>
+              <p class="event-organizer">Ministry of Education &amp; AICTE</p>
+            </div>
+            <span class="status-badge status-in-progress">In Progress</span>
+          </div>
+
+          <div class="tags-row" style="margin: 12px 0;">
+            <span class="tag">Offline / Grand Finale</span>
+            <span class="tag">AI / ML</span>
+            <span class="tag">GovTech</span>
+          </div>
+
+          <div class="card-meta-list">
+            <div class="meta-item">
+              <span>Deadline:</span>
+              <strong>Oct 28, 2026 (14 days left)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Team Size:</span>
+              <strong>6 Members (Team Formed)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Prize:</span>
+              <strong>&#8377;1,00,000 / Problem</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-secondary">Checklist (3/5)</button>
+          <button class="btn btn-primary">Edit</button>
+        </div>
+      </article>
+
+      <!-- Card 2: MLH Hackathon -->
+      <article class="hackathon-card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h3 class="event-title">HackNYU Global Sprint</h3>
+              <p class="event-organizer">Major League Hacking (MLH)</p>
+            </div>
+            <span class="status-badge status-upcoming">Upcoming</span>
+          </div>
+
+          <div class="tags-row" style="margin: 12px 0;">
+            <span class="tag">Online</span>
+            <span class="tag">Web Development</span>
+            <span class="tag">Open Innovation</span>
+          </div>
+
+          <div class="card-meta-list">
+            <div class="meta-item">
+              <span>Deadline:</span>
+              <strong>Nov 04, 2026 (21 days left)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Team Size:</span>
+              <strong>1-4 Members</strong>
+            </div>
+            <div class="meta-item">
+              <span>Prize:</span>
+              <strong>$5,000 Total</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-secondary">Details</button>
+          <button class="btn btn-primary">Edit</button>
+        </div>
+      </article>
+
+      <!-- Card 3: Devpost AI Challenge -->
+      <article class="hackathon-card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h3 class="event-title">Gemini Developer Challenge</h3>
+              <p class="event-organizer">Devpost &amp; Google</p>
+            </div>
+            <span class="status-badge status-submitted">Submitted</span>
+          </div>
+
+          <div class="tags-row" style="margin: 12px 0;">
+            <span class="tag">Online</span>
+            <span class="tag">Generative AI</span>
+            <span class="tag">LLM Agents</span>
+          </div>
+
+          <div class="card-meta-list">
+            <div class="meta-item">
+              <span>Deadline:</span>
+              <strong>Oct 10, 2026 (Ended)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Repo Status:</span>
+              <strong>Pushed &amp; Video Submitted</strong>
+            </div>
+            <div class="meta-item">
+              <span>Result:</span>
+              <strong>Awaiting Evaluation</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-secondary">View Submission</button>
+          <button class="btn btn-primary">Edit</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Screen 2: Modal Preview (Add / Edit Form Wireframe) -->
+    <div class="wireframe-section-header">
+      <h2>Modal Overlay Wireframe (Add / Edit Event)</h2>
+    </div>
+
+    <div class="modal-preview-wrapper">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Add New Hackathon</h3>
+          <span class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Hackathon Name *</label>
+            <input type="text" class="wireframe-input" placeholder="e.g. Smart India Hackathon" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Organizer / Platform</label>
+              <input type="text" class="wireframe-input" placeholder="Devfolio, Unstop, MLH" />
+            </div>
+            <div class="form-group">
+              <label>Event Mode</label>
+              <select class="wireframe-input">
+                <option>Online</option>
+                <option>In-Person (Offline)</option>
+                <option>Hybrid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Registration Deadline *</label>
+              <input type="date" class="wireframe-input" />
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select class="wireframe-input">
+                <option>Bookmarked</option>
+                <option>Upcoming</option>
+                <option>In Progress</option>
+                <option>Submitted</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Tech Tags (comma separated)</label>
+            <input type="text" class="wireframe-input" placeholder="AI/ML, Web Dev, Cloud" />
+          </div>
+
+          <div class="form-group">
+            <label>Project / PPT Link (optional)</label>
+            <input type="url" class="wireframe-input" placeholder="https://github.com/..." />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary">Cancel</button>
+          <button class="btn btn-primary">Save Hackathon</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design System Specifications for Figma -->
+    <div class="specs-callout">
+      <h3>Design System Specifications for Figma</h3>
+      <p>Use these exact frame and component parameters when drawing your wireframe in Figma:</p>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>Grid System</strong><br>
+          12-Column Desktop Grid<br>
+          Margin: 80px | Gutter: 24px
+        </div>
+        <div class="spec-item">
+          <strong>Typography</strong><br>
+          H1 / App Title: 20px Bold<br>
+          Card Title: 17px Bold<br>
+          Body Text: 13-14px Regular
+        </div>
+        <div class="spec-item">
+          <strong>Component Radii</strong><br>
+          Cards: 12px corner radius<br>
+          Buttons: 8px corner radius<br>
+          Badges &amp; Tags: 4-6px
+        </div>
+        <div class="spec-item">
+          <strong>Color Palette</strong><br>
+          Canvas: #F8FAFC<br>
+          Cards: #FFFFFF<br>
+          Primary Accent: #2563EB
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
