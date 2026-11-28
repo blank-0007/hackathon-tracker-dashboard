@@ -1,9 +1,13 @@
 # HackTrack — Hackathon Tracker Dashboard
 
-A hand-coded, responsive Hackathon Tracker web interface built exclusively with pure **HTML5** and **CSS3** (zero JavaScript), directly translating the Figma wireframe designs:
-- `Dashboard – Desktop` (1440 × 1024)
-- `Add Hackathon – Form` (Modal blueprint)
-- `Dashboard – Mobile` (390 × 960)
+A hand-coded, responsive Hackathon Tracker web interface built exclusively with pure **HTML5** and **CSS3** (zero JavaScript).
+
+## 🎨 Figma Wireframe
+- **Figma Design Link:** [Hackathon Tracker Dashboard – Wireframe](https://www.figma.com/design/APAEN7gJPIgKhZF68bI2fy/Hackathon-Tracker-Dashboard-%E2%80%93-Wireframe?m=auto&t=rjeK4FhZqFvJnfD9-6)
+- **Included Wireframe Views:**
+  - `Dashboard – Desktop` (1440 × 1024)
+  - `Add Hackathon – Form` (Modal blueprint)
+  - `Dashboard – Mobile` (390 × 960)
 
 ## Overview & Architecture
 - **Pure Hand-Coded HTML & CSS**: 100% markup and stylesheet implementation without any JavaScript runtime dependencies or libraries.
@@ -15,5 +19,4 @@ A hand-coded, responsive Hackathon Tracker web interface built exclusively with 
 ## Project Files
 - `index.html` — Hand-coded semantic HTML5 dashboard and modal structure
 - `styles.css` — Hand-coded responsive CSS3 stylesheet and design tokens
-- `wireframe.html` — Previous low-fi blueprint reference
 - `Problem_Hunt_Assignment.md` — Problem discovery log & research report
