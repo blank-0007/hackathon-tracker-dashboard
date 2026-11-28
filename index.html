@@ -10,267 +10,137 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Mobile Top Bar -->
-    <header class="mobile-topbar">
-      <button class="icon-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
-        <span class="hamburger-icon" aria-hidden="true"></span>
-      </button>
-      <span class="mobile-brand">HackTrack</span>
-      <div class="avatar avatar-sm" title="Your Name"></div>
+  <div class="app-layout">
+    <!-- Mobile Top Navigation Bar -->
+    <header class="mobile-header">
+      <div class="mobile-header-left">
+        <span class="mobile-menu-icon" aria-hidden="true"></span>
+        <span class="brand-title">HackTrack</span>
+      </div>
+      <div class="avatar avatar-sm" aria-label="Profile"></div>
     </header>
 
-    <!-- Mobile Drawer Backdrop -->
-    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-
-    <!-- Desktop Sidebar / Mobile Drawer -->
-    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar">
       <div class="sidebar-top">
         <div class="logo">
           <div class="logo-mark" aria-hidden="true"></div>
-          <span class="logo-text">HackTrack</span>
+          <span class="logo-name">HackTrack</span>
         </div>
 
-        <nav class="nav-list" id="sidebarNav">
-          <button class="nav-item active" data-view="dashboard">
-            <span class="nav-icon" aria-hidden="true"></span>
+        <nav class="nav-menu">
+          <a href="#" class="nav-link active">
+            <span class="nav-icon active-icon" aria-hidden="true"></span>
             <span>Dashboard</span>
-          </button>
-          <button class="nav-item" data-view="hackathons">
+          </a>
+          <a href="#" class="nav-link">
             <span class="nav-icon" aria-hidden="true"></span>
             <span>My Hackathons</span>
-          </button>
-          <button class="nav-item" data-view="calendar">
+          </a>
+          <a href="#" class="nav-link">
             <span class="nav-icon" aria-hidden="true"></span>
             <span>Calendar</span>
-          </button>
-          <button class="nav-item" data-view="teams">
+          </a>
+          <a href="#" class="nav-link">
             <span class="nav-icon" aria-hidden="true"></span>
             <span>Teams</span>
-          </button>
-          <button class="nav-item" data-view="saved">
+          </a>
+          <a href="#" class="nav-link">
             <span class="nav-icon" aria-hidden="true"></span>
             <span>Saved</span>
-          </button>
-          <button class="nav-item" data-view="settings">
+          </a>
+          <a href="#" class="nav-link">
             <span class="nav-icon" aria-hidden="true"></span>
             <span>Settings</span>
-          </button>
+          </a>
         </nav>
       </div>
 
       <div class="sidebar-user">
         <div class="avatar avatar-md" aria-hidden="true"></div>
-        <div class="user-text">
-          <p class="user-name" id="sidebarUserName">Your Name</p>
-          <p class="user-role" id="sidebarUserRole">Participant</p>
+        <div class="user-meta">
+          <p class="user-name">Your Name</p>
+          <p class="user-role">Participant</p>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Content Area -->
     <main class="main-content">
       <!-- Top Bar (Desktop) -->
-      <div class="top-bar">
-        <div class="title-block">
-          <h1 class="page-title" id="pageTitle">Dashboard</h1>
-          <p class="page-subtitle" id="pageSubtitle">Track every hackathon you apply to, build in, and win.</p>
+      <section class="top-bar">
+        <div class="title-group">
+          <h1 class="page-heading">Dashboard</h1>
+          <p class="page-subheading">Track every hackathon you apply to, build in, and win.</p>
         </div>
 
         <div class="top-actions">
-          <label class="search-input-wrap" aria-label="Search hackathons">
-            <span class="search-dot" aria-hidden="true"></span>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Search hackathons…"
-              autocomplete="off"
-            />
-          </label>
-          <button class="btn btn-primary" id="openAddModalBtn">+ Add Hackathon</button>
-          <div class="avatar avatar-lg desktop-only" title="Your Name"></div>
-        </div>
-      </div>
-
-      <!-- Mobile Primary CTA & Search (visible <= 768px) -->
-      <div class="mobile-controls">
-        <button class="btn btn-primary btn-full" id="mobileAddModalBtn">+ Add Hackathon</button>
-      </div>
-
-      <!-- View: Dashboard -->
-      <section class="view-section active" id="view-dashboard">
-        <!-- Stat Cards -->
-        <div class="stat-cards" id="statCards">
-          <div class="stat-card">
-            <p class="stat-label">Total Tracked</p>
-            <p class="stat-value" id="statTotal">13</p>
-            <p class="stat-sub" id="statTotalSub">+2 this week</p>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="text" class="search-field" placeholder="Search hackathons…" />
           </div>
-          <div class="stat-card">
-            <p class="stat-label">Upcoming</p>
-            <p class="stat-value" id="statUpcoming">5</p>
-            <p class="stat-sub" id="statUpcomingSub">Next: Oct 28</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-label">In Progress</p>
-            <p class="stat-value" id="statInProgress">3</p>
-            <p class="stat-sub" id="statInProgressSub">1 due this week</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-label">Submitted</p>
-            <p class="stat-value" id="statSubmitted">4</p>
-            <p class="stat-sub" id="statSubmittedSub">1 result pending</p>
-          </div>
-        </div>
-
-        <!-- Mobile Search & Filters -->
-        <div class="mobile-search-filters">
-          <label class="search-input-wrap search-full" aria-label="Search hackathons on mobile">
-            <span class="search-dot" aria-hidden="true"></span>
-            <input
-              type="search"
-              id="mobileSearchInput"
-              class="search-input"
-              placeholder="Search hackathons…"
-              autocomplete="off"
-            />
-          </label>
-          <div class="filter-chips" id="mobileFilterChips">
-            <button class="chip active" data-filter="All">All</button>
-            <button class="chip" data-filter="Upcoming">Upcoming</button>
-            <button class="chip" data-filter="In Progress">In Progress</button>
-            <button class="chip" data-filter="Submitted">Submitted</button>
-          </div>
-        </div>
-
-        <!-- Dashboard Two-Column Content -->
-        <div class="dashboard-grid">
-          <!-- Left: Hackathons Table Card -->
-          <div class="card table-card">
-            <div class="table-header-bar">
-              <h2 class="card-title">My Hackathons</h2>
-              <div class="filter-chips desktop-only" id="desktopFilterChips">
-                <button class="chip active" data-filter="All">All</button>
-                <button class="chip" data-filter="Upcoming">Upcoming</button>
-                <button class="chip" data-filter="In Progress">In Progress</button>
-                <button class="chip" data-filter="Submitted">Submitted</button>
-              </div>
-            </div>
-
-            <!-- Desktop Table -->
-            <div class="table-wrap">
-              <table class="hackathons-table">
-                <thead>
-                  <tr>
-                    <th>Hackathon</th>
-                    <th class="col-platform">Platform</th>
-                    <th class="col-deadline">Deadline</th>
-                    <th class="col-status">Status</th>
-                    <th class="col-team">Team</th>
-                    <th class="col-actions" aria-label="Actions"></th>
-                  </tr>
-                </thead>
-                <tbody id="hackathonsTableBody"></tbody>
-              </table>
-            </div>
-
-            <!-- Mobile Card List -->
-            <div class="mobile-card-list" id="mobileHackathonList"></div>
-
-            <!-- Pagination -->
-            <div class="pagination-bar" id="paginationBar">
-              <p class="pagination-info" id="paginationInfo">Showing 1–6 of 13</p>
-              <div class="pager-buttons">
-                <button class="btn btn-secondary" id="prevPageBtn">Previous</button>
-                <button class="btn btn-secondary" id="nextPageBtn">Next</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column -->
-          <div class="right-column">
-            <!-- Upcoming Deadlines Card -->
-            <div class="card">
-              <h2 class="card-title">Upcoming Deadlines</h2>
-              <div class="deadlines-list" id="upcomingDeadlinesList"></div>
-            </div>
-
-            <!-- Status Breakdown Card -->
-            <div class="card">
-              <h2 class="card-title">Status Breakdown</h2>
-              <div class="donut-section">
-                <div class="donut-wrap" id="donutChartWrap">
-                  <svg viewBox="0 0 140 140" class="donut-svg" aria-label="Status breakdown donut chart">
-                    <circle cx="70" cy="70" r="52" fill="none" stroke="#e4e4e7" stroke-width="24" />
-                    <circle
-                      id="arcSubmitted"
-                      cx="70" cy="70" r="52"
-                      fill="none" stroke="#e4e4e7" stroke-width="24"
-                      stroke-dasharray="0 326.73"
-                      transform="rotate(-90 70 70)"
-                    />
-                    <circle
-                      id="arcInProgress"
-                      cx="70" cy="70" r="52"
-                      fill="none" stroke="#a1a1aa" stroke-width="24"
-                      stroke-dasharray="0 326.73"
-                      transform="rotate(-90 70 70)"
-                    />
-                    <circle
-                      id="arcUpcoming"
-                      cx="70" cy="70" r="52"
-                      fill="none" stroke="#27272a" stroke-width="24"
-                      stroke-dasharray="0 326.73"
-                      transform="rotate(-90 70 70)"
-                    />
-                  </svg>
-                  <span class="donut-center" id="donutTotal">12</span>
-                </div>
-
-                <div class="legend">
-                  <div class="legend-row">
-                    <div class="legend-label">
-                      <span class="swatch swatch-dark"></span>
-                      <span>Upcoming</span>
-                    </div>
-                    <span class="legend-val" id="legendUpcoming">5</span>
-                  </div>
-                  <div class="legend-row">
-                    <div class="legend-label">
-                      <span class="swatch swatch-mid"></span>
-                      <span>In Progress</span>
-                    </div>
-                    <span class="legend-val" id="legendInProgress">3</span>
-                  </div>
-                  <div class="legend-row">
-                    <div class="legend-label">
-                      <span class="swatch swatch-light"></span>
-                      <span>Submitted</span>
-                    </div>
-                    <span class="legend-val" id="legendSubmitted">4</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a href="#add-hackathon-modal" class="btn btn-primary">+ Add Hackathon</a>
+          <div class="avatar avatar-lg" aria-label="Profile"></div>
         </div>
       </section>
 
-      <!-- View: My Hackathons (Full List) -->
-      <section class="view-section" id="view-hackathons" hidden>
-        <div class="card">
-          <div class="table-header-bar">
-            <h2 class="card-title">All Tracked Hackathons</h2>
-            <div class="filter-chips" id="allViewFilterChips">
-              <button class="chip active" data-filter="All">All</button>
-              <button class="chip" data-filter="Upcoming">Upcoming</button>
-              <button class="chip" data-filter="In Progress">In Progress</button>
-              <button class="chip" data-filter="Submitted">Submitted</button>
-              <button class="chip" data-filter="Won">Won</button>
+      <!-- Mobile Action & Search (Visible on small screens) -->
+      <div class="mobile-top-controls">
+        <a href="#add-hackathon-modal" class="btn btn-primary btn-full">+ Add Hackathon</a>
+        <div class="search-box search-box-mobile">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="text" class="search-field" placeholder="Search hackathons…" />
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <section class="stat-cards">
+        <div class="stat-card">
+          <span class="stat-title">Total Tracked</span>
+          <span class="stat-number">13</span>
+          <span class="stat-caption">+2 this week</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Upcoming</span>
+          <span class="stat-number">5</span>
+          <span class="stat-caption">Next: Oct 28</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">In Progress</span>
+          <span class="stat-number">3</span>
+          <span class="stat-caption">1 due this week</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Submitted</span>
+          <span class="stat-number">4</span>
+          <span class="stat-caption">1 result pending</span>
+        </div>
+      </section>
+
+      <!-- Mobile Filter Chips -->
+      <div class="mobile-filter-chips">
+        <button class="chip active">All</button>
+        <button class="chip">Upcoming</button>
+        <button class="chip">In Progress</button>
+        <button class="chip">Submitted</button>
+      </div>
+
+      <!-- Dashboard Grid: Table + Right Sidebar Cards -->
+      <section class="dashboard-grid">
+        <!-- Hackathons Table Card -->
+        <div class="card table-card">
+          <div class="table-card-header">
+            <h2 class="card-title">My Hackathons</h2>
+            <div class="desktop-filter-chips">
+              <button class="chip active">All</button>
+              <button class="chip">Upcoming</button>
+              <button class="chip">In Progress</button>
+              <button class="chip">Submitted</button>
             </div>
           </div>
-          <div class="table-wrap">
+
+          <!-- Desktop Table View -->
+          <div class="table-container">
             <table class="hackathons-table">
               <thead>
                 <tr>
@@ -279,194 +149,363 @@
                   <th>Deadline</th>
                   <th>Status</th>
                   <th>Team</th>
-                  <th aria-label="Actions"></th>
+                  <th class="col-actions"></th>
                 </tr>
               </thead>
-              <tbody id="allHackathonsTableBody"></tbody>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">AI for Bharat Hackathon</div>
+                    <div class="hackathon-meta">Online · 36 hrs</div>
+                  </td>
+                  <td>Devpost</td>
+                  <td>Oct 28</td>
+                  <td><span class="status-badge">In Progress</span></td>
+                  <td>4 members</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">Smart India Hackathon</div>
+                    <div class="hackathon-meta">Offline · 36 hrs</div>
+                  </td>
+                  <td>Unstop</td>
+                  <td>Nov 02</td>
+                  <td><span class="status-badge">Upcoming</span></td>
+                  <td>6 members</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">MLH Local Hack Day</div>
+                    <div class="hackathon-meta">Hybrid · 24 hrs</div>
+                  </td>
+                  <td>MLH</td>
+                  <td>Nov 09</td>
+                  <td><span class="status-badge">Upcoming</span></td>
+                  <td>Solo</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">Web3 Build Sprint</div>
+                    <div class="hackathon-meta">Online · 48 hrs</div>
+                  </td>
+                  <td>Devfolio</td>
+                  <td>Nov 15</td>
+                  <td><span class="status-badge">Upcoming</span></td>
+                  <td>3 members</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">Climate Tech Challenge</div>
+                    <div class="hackathon-meta">Online · 72 hrs</div>
+                  </td>
+                  <td>Devpost</td>
+                  <td>Sep 30</td>
+                  <td><span class="status-badge">Submitted</span></td>
+                  <td>4 members</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="hackathon-name">we make devs Build Week</div>
+                    <div class="hackathon-meta">Online · 48 hrs</div>
+                  </td>
+                  <td>we make devs</td>
+                  <td>Nov 22</td>
+                  <td><span class="status-badge">Upcoming</span></td>
+                  <td>2 members</td>
+                  <td class="col-actions"><span class="dots-menu">⋯</span></td>
+                </tr>
+              </tbody>
             </table>
           </div>
-          <div class="mobile-card-list" id="allMobileHackathonList"></div>
-        </div>
-      </section>
 
-      <!-- View: Calendar -->
-      <section class="view-section" id="view-calendar" hidden>
-        <div class="card">
-          <h2 class="card-title">Deadline Timeline</h2>
-          <p class="muted-note">Chronological view of registration and submission deadlines.</p>
-          <div class="timeline-list" id="calendarTimelineList"></div>
-        </div>
-      </section>
-
-      <!-- View: Teams -->
-      <section class="view-section" id="view-teams" hidden>
-        <div class="card">
-          <h2 class="card-title">Teams & Collaborators</h2>
-          <p class="muted-note">Team configurations across your active and upcoming hackathons.</p>
-          <div class="teams-grid" id="teamsGrid"></div>
-        </div>
-      </section>
-
-      <!-- View: Saved -->
-      <section class="view-section" id="view-saved" hidden>
-        <div class="card">
-          <h2 class="card-title">Saved Hackathons</h2>
-          <p class="muted-note">Bookmarked hackathons you want to revisit or apply to.</p>
-          <div class="saved-list" id="savedList"></div>
-        </div>
-      </section>
-
-      <!-- View: Settings -->
-      <section class="view-section" id="view-settings" hidden>
-        <div class="card settings-card">
-          <h2 class="card-title">Profile & Preferences</h2>
-          <form id="settingsForm" class="settings-form">
-            <div class="form-row">
-              <div class="field">
-                <label for="settingName">Display Name</label>
-                <input type="text" id="settingName" placeholder="Your Name" />
+          <!-- Mobile Hackathon Card List -->
+          <div class="mobile-hackathon-list">
+            <div class="mobile-item-card">
+              <div class="mobile-item-header">
+                <span class="hackathon-name">AI for Bharat Hackathon</span>
+                <span class="status-badge">In Progress</span>
               </div>
-              <div class="field">
-                <label for="settingRole">Role</label>
-                <input type="text" id="settingRole" placeholder="Participant" />
+              <p class="hackathon-meta">Online · 36 hrs</p>
+              <div class="mobile-item-footer">
+                <span>Devpost</span>
+                <span class="due-date">Due Oct 28</span>
               </div>
             </div>
-            <div class="settings-actions">
-              <button type="submit" class="btn btn-primary">Save Profile</button>
-              <button type="button" class="btn btn-secondary" id="exportDataBtn">Export JSON</button>
-              <button type="button" class="btn btn-secondary" id="resetDataBtn">Reset Demo Data</button>
+
+            <div class="mobile-item-card">
+              <div class="mobile-item-header">
+                <span class="hackathon-name">Smart India Hackathon</span>
+                <span class="status-badge">Upcoming</span>
+              </div>
+              <p class="hackathon-meta">Offline · 36 hrs</p>
+              <div class="mobile-item-footer">
+                <span>Unstop</span>
+                <span class="due-date">Due Nov 02</span>
+              </div>
             </div>
-          </form>
+
+            <div class="mobile-item-card">
+              <div class="mobile-item-header">
+                <span class="hackathon-name">MLH Local Hack Day</span>
+                <span class="status-badge">Upcoming</span>
+              </div>
+              <p class="hackathon-meta">Hybrid · 24 hrs</p>
+              <div class="mobile-item-footer">
+                <span>MLH</span>
+                <span class="due-date">Due Nov 09</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="pagination">
+            <span class="pagination-info">Showing 1–6 of 13</span>
+            <div class="pagination-buttons">
+              <button class="btn btn-secondary">Previous</button>
+              <button class="btn btn-secondary">Next</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Right Side Widgets -->
+        <aside class="right-column">
+          <!-- Upcoming Deadlines Card -->
+          <div class="card deadlines-card">
+            <h2 class="card-title">Upcoming Deadlines</h2>
+            <div class="deadlines-list">
+              <div class="deadline-row">
+                <div class="date-tile">
+                  <span class="date-day">28</span>
+                  <span class="date-month">OCT</span>
+                </div>
+                <div class="deadline-details">
+                  <p class="deadline-event">AI for Bharat Hackathon</p>
+                  <p class="deadline-sub">Devpost · in 11 days</p>
+                </div>
+              </div>
+
+              <div class="deadline-row">
+                <div class="date-tile">
+                  <span class="date-day">02</span>
+                  <span class="date-month">NOV</span>
+                </div>
+                <div class="deadline-details">
+                  <p class="deadline-event">Smart India Hackathon</p>
+                  <p class="deadline-sub">Unstop · in 16 days</p>
+                </div>
+              </div>
+
+              <div class="deadline-row">
+                <div class="date-tile">
+                  <span class="date-day">09</span>
+                  <span class="date-month">NOV</span>
+                </div>
+                <div class="deadline-details">
+                  <p class="deadline-event">MLH Local Hack Day</p>
+                  <p class="deadline-sub">MLH · in 23 days</p>
+                </div>
+              </div>
+
+              <div class="deadline-row">
+                <div class="date-tile">
+                  <span class="date-day">15</span>
+                  <span class="date-month">NOV</span>
+                </div>
+                <div class="deadline-details">
+                  <p class="deadline-event">Web3 Build Sprint</p>
+                  <p class="deadline-sub">Devfolio · in 29 days</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Breakdown Card -->
+          <div class="card status-card">
+            <h2 class="card-title">Status Breakdown</h2>
+            <div class="breakdown-body">
+              <div class="chart-wrapper">
+                <svg viewBox="0 0 140 140" class="donut-svg" aria-label="Donut chart showing status distribution">
+                  <!-- Background Ring -->
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f0f0f2" stroke-width="22" />
+                  <!-- Submitted (4/12 = 33.3% -> stroke-dasharray: 108.9 326.7) -->
+                  <circle
+                    cx="70" cy="70" r="52" fill="none" stroke="#e4e4e7" stroke-width="22"
+                    stroke-dasharray="108.9 326.7"
+                    transform="rotate(-90 70 70)"
+                  />
+                  <!-- In Progress (3/12 = 25% -> stroke-dasharray: 81.7 326.7) -->
+                  <circle
+                    cx="70" cy="70" r="52" fill="none" stroke="#a1a1aa" stroke-width="22"
+                    stroke-dasharray="81.7 326.7"
+                    stroke-dashoffset="-108.9"
+                    transform="rotate(-90 70 70)"
+                  />
+                  <!-- Upcoming (5/12 = 41.7% -> stroke-dasharray: 136.1 326.7) -->
+                  <circle
+                    cx="70" cy="70" r="52" fill="none" stroke="#27272a" stroke-width="22"
+                    stroke-dasharray="136.1 326.7"
+                    stroke-dashoffset="-190.6"
+                    transform="rotate(-90 70 70)"
+                  />
+                </svg>
+                <div class="donut-center-value">12</div>
+              </div>
+
+              <div class="legend-list">
+                <div class="legend-entry">
+                  <div class="legend-color-label">
+                    <span class="swatch swatch-upcoming"></span>
+                    <span>Upcoming</span>
+                  </div>
+                  <span class="legend-count">5</span>
+                </div>
+                <div class="legend-entry">
+                  <div class="legend-color-label">
+                    <span class="swatch swatch-in-progress"></span>
+                    <span>In Progress</span>
+                  </div>
+                  <span class="legend-count">3</span>
+                </div>
+                <div class="legend-entry">
+                  <div class="legend-color-label">
+                    <span class="swatch swatch-submitted"></span>
+                    <span>Submitted</span>
+                  </div>
+                  <span class="legend-count">4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
-      <button class="bottom-tab active" data-view="dashboard">
-        <span class="bottom-icon" aria-hidden="true"></span>
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+      <a href="#" class="bottom-nav-item active">
+        <span class="bottom-nav-icon active-icon" aria-hidden="true"></span>
         <span>Home</span>
-      </button>
-      <button class="bottom-tab" data-view="hackathons">
-        <span class="bottom-icon" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="bottom-nav-item">
+        <span class="bottom-nav-icon" aria-hidden="true"></span>
         <span>Hackathons</span>
-      </button>
-      <button class="bottom-tab" data-view="calendar">
-        <span class="bottom-icon" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="bottom-nav-item">
+        <span class="bottom-nav-icon" aria-hidden="true"></span>
         <span>Calendar</span>
-      </button>
-      <button class="bottom-tab" data-view="settings">
-        <span class="bottom-icon" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="bottom-nav-item">
+        <span class="bottom-nav-icon" aria-hidden="true"></span>
         <span>Profile</span>
-      </button>
+      </a>
     </nav>
   </div>
 
-  <!-- Add / Edit Hackathon Modal -->
-  <div class="modal-backdrop" id="hackathonModalBackdrop" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+  <!-- Pure CSS Modal: Add Hackathon (opened via :target anchor link) -->
+  <div class="modal-backdrop" id="add-hackathon-modal">
+    <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="modalTitleText">Add Hackathon</h2>
-          <p class="modal-subtitle">Enter the details so you never miss a deadline.</p>
+          <h2 class="modal-title">Add Hackathon</h2>
+          <p class="modal-description">Enter the details so you never miss a deadline.</p>
         </div>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+        <a href="#" class="modal-close" aria-label="Close modal">✕</a>
       </div>
 
-      <form id="hackathonForm" class="modal-form">
-        <input type="hidden" id="editHackathonId" />
-
-        <div class="field">
-          <label for="inputName">Hackathon name</label>
-          <input type="text" id="inputName" placeholder="e.g. Smart India Hackathon 2026" required />
+      <form class="modal-body" action="#" method="get">
+        <div class="form-group">
+          <label class="form-label" for="hackathon-name">Hackathon name</label>
+          <input type="text" id="hackathon-name" class="form-input" placeholder="e.g. Smart India Hackathon 2026" />
         </div>
 
         <div class="form-row">
-          <div class="field">
-            <label for="inputPlatform">Platform</label>
-            <select id="inputPlatform" required>
-              <option value="" disabled selected>Select platform</option>
-              <option value="Devpost">Devpost</option>
-              <option value="Devfolio">Devfolio</option>
-              <option value="Unstop">Unstop</option>
-              <option value="MLH">MLH</option>
-              <option value="we make devs">we make devs</option>
-              <option value="HackerEarth">HackerEarth</option>
-              <option value="Other">Other</option>
-            </select>
+          <div class="form-group">
+            <label class="form-label" for="platform">Platform</label>
+            <div class="select-wrapper">
+              <select id="platform" class="form-input">
+                <option value="">Select platform</option>
+                <option value="devpost">Devpost</option>
+                <option value="devfolio">Devfolio</option>
+                <option value="unstop">Unstop</option>
+                <option value="mlh">MLH</option>
+                <option value="wemakedevs">we make devs</option>
+                <option value="hackerearth">HackerEarth</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="inputMode">Mode</label>
-            <select id="inputMode" required>
-              <option value="" disabled selected>Online / Offline / Hybrid</option>
-              <option value="Online">Online</option>
-              <option value="Offline">Offline</option>
-              <option value="Hybrid">Hybrid</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="inputRegDeadline">Registration deadline</label>
-            <input type="date" id="inputRegDeadline" />
-          </div>
-          <div class="field">
-            <label for="inputSubDeadline">Submission deadline</label>
-            <input type="date" id="inputSubDeadline" required />
+          <div class="form-group">
+            <label class="form-label" for="mode">Mode</label>
+            <div class="select-wrapper">
+              <select id="mode" class="form-input">
+                <option value="">Online / Offline / Hybrid</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <div class="form-row">
-          <div class="field">
-            <label for="inputTeamType">Team type</label>
-            <select id="inputTeamType">
-              <option value="Team">Team</option>
-              <option value="Solo">Solo</option>
-            </select>
+          <div class="form-group">
+            <label class="form-label" for="reg-deadline">Registration deadline</label>
+            <input type="text" id="reg-deadline" class="form-input" placeholder="DD / MM / YYYY" />
           </div>
-          <div class="field">
-            <label for="inputTeamSize">Team size</label>
-            <input type="number" id="inputTeamSize" min="1" max="12" placeholder="Number of members" />
+          <div class="form-group">
+            <label class="form-label" for="sub-deadline">Submission deadline</label>
+            <input type="text" id="sub-deadline" class="form-input" placeholder="DD / MM / YYYY" />
           </div>
         </div>
 
-        <div class="field">
-          <label>Status</label>
-          <div class="status-chips-select" id="modalStatusChips">
-            <button type="button" class="chip active" data-status="Upcoming">Upcoming</button>
-            <button type="button" class="chip" data-status="In Progress">In Progress</button>
-            <button type="button" class="chip" data-status="Submitted">Submitted</button>
-            <button type="button" class="chip" data-status="Won">Won</button>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="team-type">Team type</label>
+            <div class="select-wrapper">
+              <select id="team-type" class="form-input">
+                <option value="">Solo / Team</option>
+                <option value="solo">Solo</option>
+                <option value="team">Team</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="team-size">Team size</label>
+            <input type="text" id="team-size" class="form-input" placeholder="Number of members" />
           </div>
         </div>
 
-        <div class="field">
-          <label for="inputLink">Hackathon link</label>
-          <input type="url" id="inputLink" placeholder="https://" />
+        <div class="form-group">
+          <span class="form-label">Status</span>
+          <div class="modal-chips">
+            <span class="chip active">Upcoming</span>
+            <span class="chip">In Progress</span>
+            <span class="chip">Submitted</span>
+            <span class="chip">Won</span>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="inputNotes">Notes</label>
-          <textarea id="inputNotes" rows="3" placeholder="Ideas, tech stack, judging criteria…"></textarea>
+        <div class="form-group">
+          <label class="form-label" for="hackathon-url">Hackathon link</label>
+          <input type="url" id="hackathon-url" class="form-input" placeholder="https://" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="hackathon-notes">Notes</label>
+          <textarea id="hackathon-notes" class="form-textarea" rows="3" placeholder="Ideas, tech stack, judging criteria…"></textarea>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="saveHackathonBtn">Save Hackathon</button>
+          <a href="#" class="btn btn-secondary">Cancel</a>
+          <button type="submit" class="btn btn-primary">Save Hackathon</button>
         </div>
       </form>
     </div>
   </div>
-
-  <!-- Row Action Context Menu -->
-  <div class="context-menu" id="rowContextMenu" hidden>
-    <button type="button" data-action="edit">Edit details</button>
-    <button type="button" data-action="toggle-save">Bookmark / Save</button>
-    <button type="button" data-action="status-next">Advance status</button>
-    <button type="button" class="danger" data-action="delete">Delete</button>
-  </div>
-
-  <script src="app.js"></script>
 </body>
 </html>

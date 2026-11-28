@@ -1,23 +1,19 @@
 # HackTrack — Hackathon Tracker Dashboard
 
-A responsive Hackathon Tracker web application built from the **Hackathon Tracker Dashboard – Wireframe** Figma design (`Dashboard – Desktop`, `Add Hackathon – Form`, and `Dashboard – Mobile`).
+A hand-coded, responsive Hackathon Tracker web interface built exclusively with pure **HTML5** and **CSS3** (zero JavaScript), directly translating the Figma wireframe designs:
+- `Dashboard – Desktop` (1440 × 1024)
+- `Add Hackathon – Form` (Modal blueprint)
+- `Dashboard – Mobile` (390 × 960)
 
-## Features
-- **Dashboard Overview**: Live stat cards (`Total Tracked`, `Upcoming`, `In Progress`, `Submitted`), `Upcoming Deadlines` timeline, and an interactive SVG `Status Breakdown` donut chart.
-- **Filter, Search & Pagination**: Filter by status chips (`All`, `Upcoming`, `In Progress`, `Submitted`), search across hackathon names/platforms/modes, and paginate results.
-- **Add / Edit Hackathon Modal**: Full form supporting Hackathon name, Platform, Mode, Registration & Submission deadlines, Team type & size, Status chips, Hackathon link, and Notes—persisted in `localStorage`.
-- **Multi-View Navigation & Mobile Layout**: Sidebar navigation (`Dashboard`, `My Hackathons`, `Calendar`, `Teams`, `Saved`, `Settings`) with a responsive mobile card list and bottom navigation bar.
-
-## Running Locally
-Open `index.html` directly in any modern browser, or serve the folder with any static file server:
-
-```bash
-python3 -m http.server 8080
-```
+## Overview & Architecture
+- **Pure Hand-Coded HTML & CSS**: 100% markup and stylesheet implementation without any JavaScript runtime dependencies or libraries.
+- **Wireframe Design System**: Faithful monochrome zinc color tokens (`#f4f4f5` background, `#ffffff` cards, `#d4d4d8` borders, `#27272a` primary actions, and `Inter` typography).
+- **Desktop Dashboard Layout**: Fixed sidebar navigation, live stat cards (`Total Tracked`, `Upcoming`, `In Progress`, `Submitted`), table view with filter chips, date-tiled upcoming deadlines, and an SVG donut chart status breakdown.
+- **Pure CSS Interactive Modal**: The `Add Hackathon` modal is triggered using pure CSS `:target` via anchor links (`#add-hackathon-modal`), enabling opening and closing without JavaScript.
+- **Mobile Responsive Layout**: Breakpoint adaptions (`@media (max-width: 768px)`) matching the Figma mobile wireframe, with mobile top bar, full-width CTA, mobile card stream, and bottom tab bar.
 
 ## Project Files
-- `index.html` — Application shell, views, and Add/Edit Hackathon modal
-- `styles.css` — Wireframe design system and responsive desktop/mobile layout
-- `app.js` — Client-side state, `localStorage` persistence, filtering, pagination, and SVG donut chart
-- `wireframe.html` — Earlier low-fidelity wireframe blueprint
-- `Problem_Hunt_Assignment.md` — Problem discovery report and user research
+- `index.html` — Hand-coded semantic HTML5 dashboard and modal structure
+- `styles.css` — Hand-coded responsive CSS3 stylesheet and design tokens
+- `wireframe.html` — Previous low-fi blueprint reference
+- `Problem_Hunt_Assignment.md` — Problem discovery log & research report
